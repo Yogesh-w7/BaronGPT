@@ -1,458 +1,216 @@
-# ⚡ BaronGPT — Custom GPT-Style Language Model
+<div align="center">
 
-\<div align="center">
+<br/>
 
-\<img src="[https://capsule-render.vercel.app/api?type=waving&color=0:0B1120,50:312E81,100:6366F1&height=230&section=header&text=BaronGPT&fontSize=75&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=Built%20From%20Scratch%20Using%20PyTorch&descAlignY=62&descSize=20](https://capsule-render.vercel.app/api?type=waving\&color=0:0B1120,50:312E81,100:6366F1\&height=230\&section=header\&text=BaronGPT\&fontSize=75\&fontColor=FFFFFF\&animation=fadeIn\&fontAlignY=38\&desc=Built%20From%20Scratch%20Using%20PyTorch\&descAlignY=62\&descSize=20)" width="100%"/>
+# BaronGPT
 
-\<img src="[https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=16&pause=1000&color=818CF8&center=true&vCenter=true&width=700&lines=Building+GPT+from+First+Principles;7.31M+Parameter+Decoder-Only+Transformer;Custom+Byte-Level+BPE+Tokenizer;Causal+Multi-Head+Self-Attention;Autoregressive+Text+Generation](https://readme-typing-svg.demolab.com?font=JetBrains+Mono\&weight=600\&size=16\&pause=1000\&color=818CF8\&center=true\&vCenter=true\&width=700\&lines=Building+GPT+from+First+Principles;7.31M+Parameter+Decoder-Only+Transformer;Custom+Byte-Level+BPE+Tokenizer;Causal+Multi-Head+Self-Attention;Autoregressive+Text+Generation)" />
+**A decoder-only Transformer language model built from scratch in PyTorch.**
 
-\<br/>
+<sub>7.31M parameters  ·  16K Byte-Level BPE  ·  Causal Self-Attention  ·  RMSNorm  ·  GELU</sub>
 
-\<a href="[https://huggingface.co/spaces/wyogesh009/barongpt-demo](https://huggingface.co/spaces/wyogesh009/barongpt-demo)">
-\<img src="[https://img.shields.io/badge/%F0%9F%9A%80%20TRY%20LIVE%20DEMO-Hugging%20Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black](https://img.shields.io/badge/%F0%9F%9A%80%20TRY%20LIVE%20DEMO-Hugging%20Face-FFD21E?style=for-the-badge\&logo=huggingface\&logoColor=black)"/>
-\</a>
-\<a href="[https://github.com/Yogesh-w7/BaronGPT](https://github.com/Yogesh-w7/BaronGPT)">
-\<img src="[https://img.shields.io/badge/%E2%AD%90%20VIEW%20SOURCE-GitHub-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/%E2%AD%90%20VIEW%20SOURCE-GitHub-181717?style=for-the-badge\&logo=github)"/>
-\</a>
+<br/><br/>
 
-\<br/>\<br/>
+<a href="https://huggingface.co/spaces/wyogesh009/barongpt-demo"><img src="https://img.shields.io/badge/Live_Demo-Hugging_Face-111827?style=for-the-badge&logo=huggingface&logoColor=FFD21E" alt="Live Demo"/></a>
+ 
+<a href="https://github.com/Yogesh-w7/BaronGPT"><img src="https://img.shields.io/badge/Source-GitHub-111827?style=for-the-badge&logo=github&logoColor=FFFFFF" alt="GitHub"/></a>
+ 
+<a href="#quick-start"><img src="https://img.shields.io/badge/Quick_Start-Setup-374151?style=for-the-badge" alt="Quick Start"/></a>
 
+<br/><br/>
 
+<a href="https://github.com/Yogesh-w7/BaronGPT/stargazers"><img src="https://img.shields.io/github/stars/Yogesh-w7/BaronGPT?style=flat-square&color=111827&labelColor=F3F4F6" alt="Stars"/></a>
+<img src="https://img.shields.io/badge/PyTorch-F3F4F6?style=flat-square&logo=pytorch&logoColor=111827" alt="PyTorch"/>
+<img src="https://img.shields.io/badge/Gradio-F3F4F6?style=flat-square&logo=gradio&logoColor=111827" alt="Gradio"/>
+<img src="https://img.shields.io/badge/Status-9K_%2F_15K_Steps-111827?style=flat-square&labelColor=F3F4F6" alt="Training Status"/>
 
-\
+<br/><br/>
 
+<a href="#demo">Demo</a>  · 
+<a href="#architecture">Architecture</a>  · 
+<a href="#training">Training</a>  · 
+<a href="#quick-start">Quick Start</a>  · 
+<a href="#roadmap">Roadmap</a>
 
-\<br/>
+<br/>
 
-
-
-\
-
-
-\</div>
-
----
-
-## 🧠 What is BaronGPT?
-
-**BaronGPT** is a custom GPT-style language model engineered from scratch using **PyTorch**, implementing the core components of a decoder-only Transformer architecture.
-
-Unlike projects that simply integrate pretrained language models through APIs, BaronGPT implements its own:
-
-- Byte-Level BPE tokenizer.
-- Token and positional embeddings.
-- Causal multi-head self-attention.
-- Transformer decoder blocks.
-- RMSNorm and GELU feed-forward networks.
-- Autoregressive text generation.
-- Training checkpoint and recovery pipeline.
-
-The project explores how GPT-style models process text, learn contextual representations and predict subsequent tokens.
-
-\<div align="center">
-
-### ⚡ Inside the Model
-
-|      7.31M      |        4       |      16K      |       256      |
-| :-------------: | :------------: | :-----------: | :------------: |
-|    Parameters   | Decoder Blocks |   Vocabulary  | Context Length |
-|      **4**      |     **64**     |    **1024**   |     **9K**     |
-| Attention Heads | Head Dimension | FFN Dimension | Verified Steps |
-
-\</div>
+</div>
 
 ---
 
-## 🚀 Interactive Live Demo
+BaronGPT implements the core mechanics of GPT-style language models from first principles—without pretrained weights or high-level modeling wrappers. The repository spans tokenizer training, data preparation, next-token pretraining, checkpoint resumption, autoregressive sampling, and browser deployment.
 
-\<div align="center">
-
-\<a href="[https://huggingface.co/spaces/wyogesh009/barongpt-demo](https://huggingface.co/spaces/wyogesh009/barongpt-demo)">
-\<img src="[https://img.shields.io/badge/OPEN%20BARONGPT%20PLAYGROUND-Click%20to%20Generate%20Text-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black](https://img.shields.io/badge/OPEN%20BARONGPT%20PLAYGROUND-Click%20to%20Generate%20Text-FFD21E?style=for-the-badge\&logo=huggingface\&logoColor=black)"/>
-\</a>
-
-**Experiment with autoregressive text generation directly in your browser.**
-
-No local installation required.
-
-\</div>
-
-### Try These Prompts
-
-\<details>
-\<summary>📖 Story Generation\</summary>
-
-**Prompt:**
-
-```text
-Once upon a time...
-```
-
-**Actual generated output:**
-
-```text
-Once upon a time there was a little girl named Lily.
-She had a toy box that she did not like to draw and
-find things outside. One day, she decided to draw
-about her toy box. She drew a big rainbow in her room
-and decided to draw it all over it.
-```
-
-\</details>
-
-\<details>
-\<summary>🌳 Text Continuation\</summary>
-
-**Prompt:**
-
-```text
-The is small tree in forest
-```
-
-**Actual generated output:**
-
-```text
-The is small tree in forest One day, a little boy
-was walking by. He saw the big red apple on the
-ground. The little boy had scared, so he decided
-to ask the rabbit for help to help.
-```
-
-\</details>
-
-> **Honest evaluation:** These are actual sample outputs, not curated demonstrations of high-quality language generation. Grammar, repetition and coherence remain limitations of the current compact model and training checkpoint.
+| Parameters | Blocks | Heads | Embedding Dim | Context | Vocabulary |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| `7.31M` | `4` | `4` | `256` | `256` | `16,000` |
 
 ---
 
-## 📊 Model Specifications
+## Demo
 
-\<div align="center">
+Try autoregressive generation directly in your browser on **[Hugging Face Spaces →](https://huggingface.co/spaces/wyogesh009/barongpt-demo)**
 
-| Specification          | Configuration            |
-| :--------------------- | :----------------------- |
-| Architecture           | Decoder-Only Transformer |
-| Framework              | PyTorch                  |
-| Total Parameters       | 7,309,568 (7.31M)        |
-| Decoder Blocks         | 4                        |
-| Attention Heads        | 4                        |
-| Embedding Dimension    | 256                      |
-| Head Dimension         | 64                       |
-| Feed-Forward Dimension | 1,024                    |
-| Vocabulary Size        | 16,000                   |
-| Context Length         | 256 Tokens               |
-| Normalization          | RMSNorm                  |
-| Activation             | GELU                     |
-| Positional Encoding    | Learned                  |
-| Embedding Weight Tying | Enabled                  |
-| Dropout                | 0.1 (Training)           |
+<details open>
+<summary><b>Sample 1 — Story Generation</b></summary>
+<br/>
 
-\</div>
+```text
+Prompt   : Once upon a time...
+Output   : Once upon a time... Once upon a time there was a little girl named Lily.
+           She had a toy box that she did not like to draw and find things outside.
+           One day, she decided to draw about her toy box. She drew a big rainbow
+           in her room and decided to draw it all over it. But her mom was still
+           and told her that it was not a toy. Lily tried and tried to fold it.
+```
+
+</details>
+
+<details>
+<summary><b>Sample 2 — Text Continuation</b></summary>
+<br/>
+
+```text
+Prompt   : The is small tree in forest
+Output   : The is small tree in forest One day, a little boy was walking by.
+           He saw the big red apple on the ground. The little boy had scared,
+           so he decided to ask the rabbit for help to help.
+```
+
+</details>
+
+<sub>Unedited outputs. Grammar, coherence, and repetition can be inconsistent due to the compact parameter budget (7.31M) and current training step count.</sub>
 
 ---
 
-## 🏗️ Model Architecture
+## Architecture
 
-BaronGPT follows a decoder-only Transformer architecture with causal self-attention and autoregressive next-token prediction.
+A pre-norm decoder-only Transformer with causal multi-head self-attention, `RMSNorm`, `GELU` feed-forward layers, residual pathways, and tied input/output embeddings.
 
 ```mermaid
-flowchart TD
-    A["📝 Input Text"] --> B["Byte-Level BPE Tokenizer"]
-    B --> C["Token IDs"]
-    C --> D["Token + Positional Embeddings"]
-    D --> E["Decoder Block 1"]
-    E --> F["Decoder Block 2"]
-    F --> G["Decoder Block 3"]
-    G --> H["Decoder Block 4"]
-    H --> I["Final RMSNorm"]
-    I --> J["Weight-Tied LM Head"]
-    J --> K["Temperature + Top-K Sampling"]
-    K --> L["Generated Token"]
-    L -. "Autoregressive Loop" .-> C
+flowchart LR
+    classDef node fill:#FFFFFF,stroke:#CBD5E1,color:#0F172A,stroke-width:1px;
+    classDef accent fill:#111827,stroke:#111827,color:#FFFFFF,stroke-width:1px;
 
-    style A fill:#1e293b,color:#fff
-    style D fill:#1e3a8a,color:#fff
-    style E fill:#312e81,color:#fff
-    style F fill:#312e81,color:#fff
-    style G fill:#312e81,color:#fff
-    style H fill:#312e81,color:#fff
-    style J fill:#065f46,color:#fff
-    style L fill:#065f46,color:#fff
+    A["Text"]:::accent --> B["Byte-Level BPE\n16,000 vocab"]:::node
+    B --> C["Token + Pos\nEmbeddings"]:::node
+    C --> D["4× Transformer Block\nRMSNorm · Causal Attn · GELU FFN"]:::node
+    D --> E["Final RMSNorm\n+ Tied LM Head"]:::node
+    E --> F["Temp + Top-K\nSampling"]:::accent
 ```
 
-### 🔬 Inside Each Transformer Block
+<details>
+<summary><b>Specifications & Tensor Trace</b></summary>
+<br/>
 
-Each decoder block consists of:
+| Parameter | Value |
+| :--- | :--- |
+| Architecture | Decoder-only Transformer |
+| Total Parameters | `7,309,568` (`7.31M`) |
+| Layers / Heads | `4` blocks · `4` heads (`64` head dim) |
+| Model / FFN Dim | `256` / `1,024` |
+| Max Context | `256` tokens |
+| Normalization | `RMSNorm` (pre-norm) |
+| Activation | `GELU` |
+| Embeddings | Learned Token + Positional (weight-tied) |
+| Dropout | `0.1` (training) |
+| Special Tokens | `[PAD]` `[UNK]` `[BOS]` `[EOS]` `<\|system\|>` `<\|user\|>` `<\|assistant\|>` |
 
-1. Pre-normalization using RMSNorm.
-2. Causal multi-head self-attention.
-3. Residual connection.
-4. RMSNorm.
-5. Feed-forward network with GELU activation.
-6. Second residual connection.
-
-\<details>
-\<summary>\<b>🔍 Explore Attention Mechanism\</b>\</summary>
-
-**Causal Multi-Head Self-Attention**
-
-The attention mechanism allows each token to use information from previous tokens and itself, while preventing access to future tokens.
-
-- Number of heads: 4
-- Dimension per head: 64
-- Total embedding dimension: 256
-- Causal masking: Upper-triangular mask
-
-Each attention head independently computes contextual relationships before their outputs are concatenated.
-
-\</details>
-
-\<details>
-\<summary>\<b>📐 Explore Tensor Dimensions\</b>\</summary>
-
-| Stage             | Tensor Shape    |
-| ----------------- | --------------- |
-| Input IDs         | `[B, T]`        |
-| Embeddings        | `[B, T, 256]`   |
-| Attention Q/K/V   | `[B, 4, T, 64]` |
-| Attention Output  | `[B, T, 256]`   |
-| FFN Expansion     | `[B, T, 1024]`  |
-| FFN Projection    | `[B, T, 256]`   |
-| Vocabulary Logits | `[B, T, 16000]` |
-
-`B` = Batch Size, `T` = Sequence Length.
-
-\</details>
-
----
-
-## 🧩 Custom Tokenizer
-
-BaronGPT uses a custom **Byte-Level Byte Pair Encoding (BPE)** tokenizer trained using Hugging Face Tokenizers.
-
-| Feature        | Implementation          |
-| -------------- | ----------------------- |
-| Tokenization   | Byte-Level BPE          |
-| Vocabulary     | 16,000                  |
-| Special Tokens | PAD, UNK, BOS, EOS      |
-| Chat Tokens    | System, User, Assistant |
-
-The tokenizer converts input text into token IDs that the Transformer can process.
-
----
-
-## 🔥 Training Pipeline
-
-The model is trained using next-token prediction with cross-entropy loss.
-
-\<div align="center">
-
-### Verified Training Progress
-
-\<img src="[https://geps.dev/progress/60?dangerColor=ef4444&warningColor=f59e0b&successColor=10b981](https://geps.dev/progress/60?dangerColor=ef4444\&warningColor=f59e0b\&successColor=10b981)" width="80%" alt="60% training progress"/>
-
-### 9,000 / 15,000 Steps
-
-**60% of configured training target**
-
-\</div>
-
-| Training Configuration | Value                 |
-| ---------------------- | --------------------- |
-| Dataset                | TinyStories           |
-| Objective              | Next-Token Prediction |
-| Loss                   | Cross-Entropy         |
-| Optimizer              | AdamW                 |
-| Learning Rate          | 3e-4                  |
-| Batch Size             | 8                     |
-| Sequence Length        | 256                   |
-| Weight Decay           | 0.01                  |
-| Gradient Clipping      | 1.0                   |
-| Hardware               | CPU                   |
-
-\<details>
-\<summary>\<b>💾 Checkpoint Recovery\</b>\</summary>
-
-The checkpoint system saves:
-
-- Model weights.
-- Optimizer state.
-- Training step.
-
-This allows training to resume from a saved checkpoint instead of restarting the entire training process.
-
-\</details>
-
-> **Training transparency:** The verified checkpoint is at 9,000 steps. The full 15,000-step target, final validation loss, perplexity and quantitative benchmarks have not yet been established.
-
----
-
-## ⚙️ Technology Stack
-
-\<div align="center">
-
-| Category        | Technologies            |
-| --------------- | ----------------------- |
-| Programming     | Python                  |
-| Deep Learning   | PyTorch                 |
-| Tokenization    | Hugging Face Tokenizers |
-| Dataset         | Hugging Face Datasets   |
-| Interface       | Gradio                  |
-| Deployment      | Hugging Face Spaces     |
-| Version Control | Git & GitHub            |
-
-\</div>
-
----
-
-## 📁 Project Structure
+**Forward Shape Trace**  (`B` = batch, `T ≤ 256` = sequence length)
 
 ```text
-BaronGPT/
-│
-├── gpt_cpu.py             # Transformer architecture
-├── dataset.py             # Dataset preparation
-├── dataloader_cpu.py      # Batching and data loading
-├── train_tokenizer.py    # Custom BPE tokenizer
-├── train.py               # Model training
-├── checkpoint.py          # Save and resume training
-├── generate.py             # Autoregressive generation
-├── chat.py                 # Conversational interface
-├── clean_chat.py           # Chat formatting helper
-├── make_chat_only.py       # Chat-only conversion
-│
-├── tokenizer.json          # Trained tokenizer
-├── requirements.txt        # Dependencies
-├── README.md               # Documentation
-└── .gitignore              # Excluded files
+[B, T]  →  [B, T, 256]  →  [B, 4, T, 64]  →  [B, T, 1024]  →  [B, T, 256]  →  [B, T, 16000]
+ IDs        Embeddings       Multi-Head          FFN            Residual        Logits
 ```
 
-Large datasets and model checkpoints are excluded from GitHub to keep the repository lightweight.
+</details>
 
 ---
 
-## 💻 Run BaronGPT Locally
+## Training
 
-### 1. Clone the repository
+`9,000 / 15,000` configured steps verified (`60%`).
+
+<img src="https://geps.dev/progress/60?dangerColor=111827&warningColor=111827&successColor=111827" alt="Training progress 60%"/>
+
+| Hyperparameter | Value |
+| :--- | :--- |
+| Objective | Next-token prediction (cross-entropy) |
+| Optimizer | `AdamW` (`lr = 3e-4`, `weight_decay = 0.01`) |
+| Batch / Sequence | `8` / `256` |
+| Gradient Clipping | `1.0` |
+| Dataset Pipeline | TinyStories (`dataset.py`) |
+| Hardware | CPU |
+| Checkpointing | Model weights, optimizer state, and step recovery |
+
+<sub>Completion of the 15,000-step target, final validation loss, perplexity, and quantitative benchmarks have not yet been recorded.</sub>
+
+---
+
+## Quick Start
 
 ```bash
-git clone https://github.com/Yogesh-w7/BaronGPT.git
-
+git clone [https://github.com/Yogesh-w7/BaronGPT.git](https://github.com/Yogesh-w7/BaronGPT.git)
 cd BaronGPT
-```
-
-### 2. Install dependencies
-
-```bash
 pip install torch tokenizers datasets gradio
 ```
 
-### 3. Prepare the dataset
-
 ```bash
-python dataset.py
+python dataset.py           # Prepare dataset
+python train_tokenizer.py   # Train Byte-Level BPE tokenizer (16K)
+python train.py             # Train model (AdamW + checkpoints)
+python generate.py          # Generate text (Temperature + Top-K)
+python chat.py              # Start multi-turn chat interface
 ```
 
-### 4. Train the tokenizer
+<details>
+<summary><b>Repository Structure</b></summary>
+<br/>
 
-```bash
-python train_tokenizer.py
+```text
+BaronGPT/
+├── gpt_cpu.py            # Decoder-only Transformer (CPU)
+├── dataset.py            # TinyStories dataset preparation
+├── dataloader_cpu.py     # Sequential batch loader
+├── train_tokenizer.py    # Byte-Level BPE tokenizer training
+├── train.py              # Training loop
+├── checkpoint.py         # Save, load, and resume state
+├── generate.py           # Autoregressive sampling
+├── chat.py               # Conversational interface
+├── clean_chat.py         # Chat output cleanup
+├── make_chat_only.py     # Chat-only conversion script
+├── tokenizer.json        # Trained tokenizer config
+├── requirements.txt      # Dependencies
+└── .gitignore            # Excludes datasets & checkpoints
 ```
 
-### 5. Train BaronGPT
-
-```bash
-python train.py
-```
-
-### 6. Generate text
-
-```bash
-python generate.py
-```
-
-### 7. Start the chat interface
-
-```bash
-python chat.py
-```
-
-**Note:** Local training and inference require the corresponding dataset, tokenizer and checkpoint files. Training can be computationally demanding on CPU.
+</details>
 
 ---
 
-## 🛣️ Development Roadmap
+## Roadmap
 
-| Feature                        | Status      |
-| ------------------------------ | ----------- |
-| Decoder-only Transformer       | ✅ Completed |
-| Causal Multi-Head Attention    | ✅ Completed |
-| RMSNorm and GELU               | ✅ Completed |
-| Custom BPE Tokenizer           | ✅ Completed |
-| Checkpoint Saving and Recovery | ✅ Completed |
-| Autoregressive Generation      | ✅ Completed |
-| Hugging Face Deployment        | ✅ Completed |
-| Complete 15K Training Run      | 🔄 Planned  |
-| Validation Loss and Perplexity | 🔄 Planned  |
-| Quantitative Benchmarks        | 🔄 Planned  |
-| KV Cache Optimization          | 🔄 Planned  |
-| Instruction Fine-Tuning        | 🔄 Planned  |
-| Improved Chat Interface        | 🔄 Planned  |
+| Done | Next |
+| :--- | :--- |
+| `[x]` Decoder-only Transformer in PyTorch | `[ ]` Complete `15,000` training steps |
+| `[x]` Causal attention, `RMSNorm`, `GELU`, weight tying | `[ ]` Validation loss & perplexity evaluation |
+| `[x]` Custom `16K` Byte-Level BPE tokenizer | `[ ]` KV caching for faster CPU inference |
+| `[x]` Checkpoint recovery & resumption | `[ ]` LR scheduling & sampling experiments |
+| `[x]` Text generation & chat scripts | `[ ]` Instruction / chat fine-tuning |
+| `[x]` Live Gradio Space on Hugging Face | `[ ]` Refined conversational interface |
+
+<sub>BaronGPT is an independent educational project—intended for experimentation rather than production assistant use.</sub>
 
 ---
 
-## ⚠️ Current Limitations
+<div align="center">
 
-BaronGPT is an educational language-modeling experiment, not a production-ready general-purpose assistant.
+**Yogesh Waghmare** · Computer Science Engineering Graduate
 
-- Compact model capacity (7.31M parameters).
-- Limited context window of 256 tokens.
-- Grammar and coherence inconsistencies.
-- Occasional repetitive text generation.
-- Conversational instruction-following needs further fine-tuning.
-- Full training and evaluation are still in progress.
+[GitHub](https://github.com/Yogesh-w7)  · 
+[Live Demo](https://huggingface.co/spaces/wyogesh009/barongpt-demo)  · 
+[Repository](https://github.com/Yogesh-w7/BaronGPT)
 
-## 🎓 What I Learned
+<br/>
 
-Building BaronGPT provided hands-on experience with:
+<sub><a href="#barongpt">↑ Back to top</a></sub>
 
-- GPT-style Transformer architecture and decoder blocks.
-- Causal attention and next-token prediction.
-- Custom Byte-Level BPE tokenization.
-- PyTorch model development.
-- Training loops, optimization and checkpoint recovery.
-- Autoregressive decoding and sampling strategies.
-- Deployment of machine learning applications using Gradio and Hugging Face Spaces.
-
----
-
-## 👨‍💻 About the Developer
-
-\<div align="center">
-
-### Yogesh Waghmare
-
-**Computer Science Engineering Graduate | AI/ML Developer**
-
-Interested in Deep Learning, Transformer Architectures and Generative AI.
-
-\<a href="[https://github.com/Yogesh-w7](https://github.com/Yogesh-w7)"> \<img src="[https://img.shields.io/badge/GitHub-Yogesh--w7-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Yogesh--w7-181717?style=for-the-badge\&logo=github)"/> \</a>
-
-\<a href="[https://huggingface.co/spaces/wyogesh009/barongpt-demo](https://huggingface.co/spaces/wyogesh009/barongpt-demo)"> \<img src="[https://img.shields.io/badge/Hugging%20Face-BaronGPT-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black](https://img.shields.io/badge/Hugging%20Face-BaronGPT-FFD21E?style=for-the-badge\&logo=huggingface\&logoColor=black)"/> \</a>
-
-\<a href="[https://github.com/Yogesh-w7/BaronGPT](https://github.com/Yogesh-w7/BaronGPT)"> \<img src="[https://img.shields.io/badge/Project-BaronGPT-6366F1?style=for-the-badge&logo=github](https://img.shields.io/badge/Project-BaronGPT-6366F1?style=for-the-badge\&logo=github)"/> \</a>
-
-\</div>
-
----
-
-\<div align="center">
-
-### ⭐ Explore. Experiment. Build from Scratch.
-
-**BaronGPT — Understanding the foundations of GPT, one token at a time.**
-
-\<a href="#-barongpt--custom-gpt-style-language-model">⬆ Back to Top\</a>
-
-\<img src="[https://capsule-render.vercel.app/api?type=waving&color=0:0B1120,50:312E81,100:6366F1&height=120&section=footer](https://capsule-render.vercel.app/api?type=waving\&color=0:0B1120,50:312E81,100:6366F1\&height=120\&section=footer)" width="100%"/>
-
-\</div>
+</div>
