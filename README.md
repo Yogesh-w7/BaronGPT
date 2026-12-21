@@ -143,34 +143,14 @@ Test **BaronGPT** interactively in your browser—no local setup or GPU required
 
 ```mermaid
 flowchart LR
-    classDef io fill:#0B1120,stroke:#475569,color:#F8FAFC,stroke-width:1.5px;
-    classDef emb fill:#1E3A8A,stroke:#60A5FA,color:#EFF6FF,stroke-width:1.5px;
-    classDef blk fill:#312E81,stroke:#818CF8,color:#EEF2FF,stroke-width:1.5px;
-    classDef out fill:#064E3B,stroke:#34D399,color:#ECFDF5,stroke-width:1.5px;
+    classDef node fill:#FFFFFF,stroke:#CBD5E1,color:#0F172A,stroke-width:1px;
+    classDef accent fill:#111827,stroke:#111827,color:#FFFFFF,stroke-width:1px;
 
-    subgraph IN["1. Input Pipeline"]
-        direction TB
-        A["Input Text"]:::io --> B["Byte-Level BPE\n16,000 Vocab"]:::emb
-        B --> C["Token + Learned Pos\nEmbeddings (dim=256)"]:::emb
-    end
-
-    subgraph DEC["2. Decoder Stack (×4 Blocks)"]
-        direction TB
-        D["RMSNorm"]:::blk --> E["Causal Multi-Head\nSelf-Attention (4×64)"]:::blk
-        E --> F["+ Residual"]:::blk
-        F --> G["RMSNorm"]:::blk
-        G --> H["GELU FFN\n256 → 1024 → 256"]:::blk
-        H --> I["+ Residual"]:::blk
-    end
-
-    subgraph HEAD["3. Output & Decoding"]
-        direction TB
-        J["Final RMSNorm"]:::out --> K["Linear LM Head\n(Weight-Tied)"]:::out
-        K --> L["Temperature + Top-K\nSampling"]:::out
-        L --> M["Generated Token"]:::io
-    end
-
-    IN --> DEC --> HEAD
+    A["Text"]:::accent --> B["Byte-Level BPE\n16,000 vocab"]:::node
+    B --> C["Token + Pos\nEmbeddings"]:::node
+    C --> D["4× Transformer Block\nRMSNorm · Causal Attn · GELU FFN"]:::node
+    D --> E["Final RMSNorm\n+ Tied LM Head"]:::node
+    E --> F["Temp + Top-K\nSampling"]:::accent
 ```
 
 <details>
@@ -278,20 +258,29 @@ Trained using **Hugging Face Tokenizers** with Byte-Level BPE at a `16,000`-toke
 
 ```text
 BaronGPT/
-├── gpt_cpu.py            # Custom decoder-only Transformer (CPU)
-├── dataset.py            # TinyStories dataset preparation
-├── dataloader_cpu.py     # Batching & sequential next-token loader
-├── train_tokenizer.py    # Byte-Level BPE tokenizer training (16K vocab)
-├── train.py              # Training loop (AdamW, clipping, cross-entropy)
-├── checkpoint.py         # Checkpoint saving, loading & resumption
-├── generate.py           # Autoregressive generation (Temp + Top-K)
-├── chat.py               # Multi-turn conversational interface
-├── clean_chat.py         # Chat formatting / cleanup helper
-├── make_chat_only.py     # Chat-only conversion script
-├── tokenizer.json        # Trained tokenizer config
-├── requirements.txt      # Dependencies
-├── README.md             # Documentation
-└── .gitignore            # Excludes datasets & model checkpoints
+│
+├── app.py                  # Interactive Gradio web application
+├── gpt_cpu.py              # Custom GPT Transformer architecture
+├── generate.py             # Autoregressive text generation
+├── train.py                # Model training pipeline
+├── train_tokenizer.py      # Custom BPE tokenizer training
+│
+├── dataset.py              # Dataset preparation
+├── dataloader_cpu.py       # Batch generation and data loading
+│
+├── checkpoint.py           # Checkpoint saving and loading
+├── checkpoint.pt           # Local training checkpoint
+├── final_model.pt          # Local model weights
+│
+├── chat.py                 # Conversational interface
+├── clean_chat.py           # Chat output processing
+├── make_chat_only.py       # Chat-only conversion
+│
+├── tokenizer.json          # Trained BPE tokenizer
+├── data.txt                # Local training dataset
+│
+├── .gitignore
+└── README.md
 ```
 
 *Large datasets and trained checkpoints are excluded from GitHub to keep the repository lightweight.*
@@ -312,7 +301,7 @@ BaronGPT/
 
 ```bash
 git clone [https://github.com/Yogesh-w7/BaronGPT.git](https://github.com/Yogesh-w7/BaronGPT.git)
-cd BaronGPT
+
 pip install torch tokenizers datasets gradio
 ```
 
@@ -323,7 +312,7 @@ python dataset.py           # 1. Prepare dataset
 python train_tokenizer.py   # 2. Train Byte-Level BPE tokenizer (16K vocab)
 python train.py             # 3. Train BaronGPT (AdamW + checkpoints)
 python generate.py          # 4. Generate text (Temperature + Top-K)
-python chat.py              # 5. Start conversational experiment interface
+
 ```
 
 > Training and inference require the local dataset, `tokenizer.json`, and checkpoint files along with suitable compute resources.
